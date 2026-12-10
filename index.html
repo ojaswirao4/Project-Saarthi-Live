@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAARTHI Live · Log in</title>
+  <meta name="description" content="SAARTHI: one traffic system for the control room, the traffic police on the road and the citizen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    try { const t = localStorage.getItem('saarthi-theme-v2'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+<main class="login">
+  <div class="login-in">
+    <div class="login-top">
+      <span class="logo">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="24" cy="8" r="3.2"/><circle cx="24" cy="24" r="3.2"/><circle cx="8" cy="24" r="3.2"/><path d="M8 8H24V24H8Z" fill="none" stroke-width="2"/></svg>
+        <span>SAARTHI <small style="font-weight:600;color:var(--good-text)">LIVE</small></span>
+      </span>
+      <button class="icon-btn" id="theme-btn" aria-label="Switch light / dark theme" title="Light / dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+    <h1>One live traffic system, three people.</h1>
+    <p class="lead">Live on Google Maps: today's real traffic, real routes and travel times, real place search and the phone's GPS. The control room sees everyone on the map, the officer on the road gets tasks with the route in live traffic, and the citizen is told about closed roads on the trip, with a way round. Log in as each one in its own tab (or phone) to see them work together.</p>
+
+    <div class="roles">
+      <form class="rcard citizen" data-role="citizen">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></div>
+        <h2>Citizen</h2>
+        <p>The SAARTHI app on a commuter's phone.</p>
+        <ul><li>Search any place; route and time in live traffic</li><li>Closed road on your route: alert with a way round</li><li>Speed advice before a jam; report from where you are</li></ul>
+        <label>Demo account<select name="name"><option>Ravi Kumar</option><option>Priya Sharma</option><option>Aman Verma</option><option>Neha Gupta</option><option>Sandeep Chauhan</option></select></label>
+        <label>Area<select name="area"></select></label>
+        <button class="btn" type="submit">Log in as citizen →</button>
+      </form>
+
+      <form class="rcard controller" data-role="controller">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M6 13l3-3 3 2 5-5"/></svg></div>
+        <h2>Traffic controller</h2>
+        <p>The control room's live console.</p>
+        <ul><li>Live Google traffic, everyone on the map</li><li>Close a road on the map, send the advisory</li><li>Reports, ambulance, planned events</li><li>Plan ahead: simulate an event first</li></ul>
+        <label>Demo account<select name="name"><option>A. Mishra · Shift A</option><option>R. Tyagi · Shift B</option><option>S. Khan · Shift C</option></select></label>
+        <label>Area<select name="area"></select></label>
+        <button class="btn" type="submit">Log in as controller →</button>
+      </form>
+
+      <form class="rcard police" data-role="police">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h2>Traffic police</h2>
+        <p>The app for the officer on the road.</p>
+        <ul><li>Tasks with the route in live traffic</li><li>Report from the spot, by GPS</li><li>Signals: ask for a green, report a fault</li></ul>
+        <label>Demo account<select name="name"><option>Const. Rajesh Yadav</option><option>SI Sunita Rawat</option><option>HC Manoj Singh</option><option>Const. Pooja Nagar</option></select></label>
+        <label>Area<select name="area"></select></label>
+        <button class="btn" type="submit">Log in as police →</button>
+      </form>
+    </div>
+
+    <div class="login-foot">
+      <p class="how"><b>For the demo:</b> open three tabs or windows side by side and log in as a different person in each, with the same area. Everything one does reaches the others at once. <span id="ctl-online"></span></p>
+      <button class="btn btn-sm btn-ghost" id="reset" type="button" title="Clear all advisories, reports and tasks">Reset demo data</button>
+    </div>
+    <p class="demo-acc">Demo accounts only: no passwords, nothing leaves this computer (or the local server). Traffic, routes and places are live from Google Maps; traffic signals come from OpenStreetMap. Positions are the phone's real GPS, or a demo position when GPS is off or far away.</p>
+  </div>
+</main>
+
+<script src="js/hub.js"></script>
+<script>
+(function () {
+  const HUB = window.SAARTHI_HUB;
+  const AREAS = [['fco', 'Film City, Noida'], ['cp', 'Connaught Place, New Delhi'], ['s62', 'Sector 62, Noida'], ['s34', 'Sector 34, Noida']];
+  let last = 'fco';
+  try { last = localStorage.getItem('saarthi-last-area') || 'fco'; } catch (e) {}
+  for (const sel of document.querySelectorAll('select[name="area"]')) {
+    sel.innerHTML = AREAS.map(([id, n]) => `<option value="${id}">${n}</option>`).join('');
+    sel.value = last;
+  }
+  for (const f of document.querySelectorAll('form.rcard')) {
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const role = f.dataset.role, area = f.area.value, [name, detail] = f.elements.name.value.split(' · ');
+      try { localStorage.setItem('saarthi-last-area', area); } catch (err) {}
+      HUB.login({ role, name, detail: detail || '', area });
+      location.href = `${role}.html`;
+    });
+  }
+  // a control room already online: say which area, and pick it for the other roles
+  HUB.on('presence', m => {
+    if (m.role !== 'controller') return;
+    const a = AREAS.find(x => x[0] === m.area);
+    document.querySelector('#ctl-online').textContent = `Control room online now: ${m.name}, ${a ? a[1] : m.area}.`;
+    for (const sel of document.querySelectorAll('form:not([data-role="controller"]) select[name="area"]')) sel.value = m.area;
+  });
+  document.querySelector('#reset').addEventListener('click', () => {
+    if (!confirm('Start the demo fresh? This clears all advisories, reports, tasks and the assistant\'s memory of the conversation for everyone. (Restarting the server does the same.)')) return;
+    HUB.reset();
+    document.querySelector('#reset').textContent = 'Cleared';
+  });
+  document.querySelector('#theme-btn').addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('saarthi-theme-v2', root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

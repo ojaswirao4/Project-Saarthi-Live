@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAARTHI Live · Traffic controller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/live.css">
+  <script>
+    try { const t = localStorage.getItem('saarthi-theme-v2'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body class="role-page role-controller">
+<script src="js/hub.js"></script>
+<script>window.SAARTHI_HUB.require('controller');</script>
+<header class="apphead"></header>
+<div class="lc">
+  <section class="lc-map">
+    <div class="lc-stats" id="k-stats"></div>
+    <div id="k-map" class="gmap"></div>
+    <div class="lc-pick" id="k-pick" hidden></div>
+    <div class="lc-legend"><span><i style="background:#16a34a"></i>clear</span><span><i style="background:#f59e0b"></i>slow</span><span><i style="background:#dc2626"></i>jam</span><span><i style="background:#7f1d1d"></i>very slow</span><span class="sep"></span><span><i class="dot" style="background:#2a78d6"></i>citizen</span><span><i class="dot" style="background:#1e3a8a"></i>officer</span><span><i class="dot" style="background:#d03b3b"></i>report</span><span><i style="background:#dc2626;height:5px"></i>closed</span><span><i style="background:#7c3aed;height:5px"></i>ambulance</span><span><i class="dot" style="background:#1f2937"></i>signal (OSM)</span><span><svg width="13" height="13" viewBox="0 0 26 26" style="vertical-align:-2px;margin-right:4px"><path d="M3 22.5h20" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/><path d="M13 2.5 L20 21.5 H6 Z" fill="#f97316"/><path d="M10.2 10h5.6l1.3 3.6H8.9z M8.2 15.4h9.6l1.1 3.1H7.1z" fill="#fff"/></svg>roadworks (TomTom)</span></div>
+  </section>
+  <aside class="lc-side">
+    <div class="seg lc-tabs" id="k-tabs"><button data-t="live" class="on">Live</button><button data-t="close">Close a road</button><button data-t="amb">Ambulance</button><button data-t="sim">Plan ahead</button><button data-t="plan">Planned events</button></div>
+    <div class="lc-body" id="k-body"></div>
+  </aside>
+</div>
+<div class="toasts" id="toasts"></div>
+<script src="js/shell.js"></script>
+<script src="js/gmaps.js"></script>
+<script src="js/osm-signals.js"></script>
+<script src="js/signals.js"></script>
+<script src="js/sim/networks/fco.js"></script>
+<script src="js/sim/networks/cp.js"></script>
+<script src="js/sim/networks/s62.js"></script>
+<script src="js/sim/networks/s34.js"></script>
+<script src="js/sim/engine.js"></script>
+<script src="js/sim/planner.js"></script>
+<script src="js/live-controller.js"></script>
+<script src="js/live-planahead.js"></script>
+<script src="js/live-vehicles.js"></script>
+<script src="js/live-feeds.js"></script>
+<script src="js/assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAARTHI Live · Citizen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/live.css">
+  <script>
+    try { const t = localStorage.getItem('saarthi-theme-v2'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body class="role-page role-citizen">
+<script src="js/hub.js"></script>
+<script>window.SAARTHI_HUB.require('citizen');</script>
+<header class="apphead"></header>
+<div class="phone-stage">
+  <div class="phone">
+    <div class="screen">
+      <div class="sbar"><span id="p-time">--:--</span><span class="notch"></span><span>4G ▮▮▮</span></div>
+      <div class="ahead">
+        <div class="av" id="c-av">R</div>
+        <div class="t"><b id="c-hi">Hi</b><span id="c-ctl">Connecting to the control room…</span></div>
+        <button class="icon-btn bell" id="c-bell" aria-label="Alerts"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><span class="n" id="c-bn" hidden></span></button>
+      </div>
+      <div class="amap">
+        <div id="c-map" class="gmap"></div>
+        <div class="mapbtns"><button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">−</button><button id="z-me" aria-label="Back to my position">◎</button></div>
+        <div class="maplegend"><span><i style="background:#16a34a"></i>clear</span><span><i style="background:#f59e0b"></i>slow</span><span><i style="background:#dc2626"></i>jam</span><span><i style="background:#2a78d6"></i>your route</span><span><i style="background:#7f1d1d"></i>closed</span></div>
+      </div>
+      <div class="sheet" id="c-sheet"></div>
+      <nav class="tabs-b" id="c-tabs" style="--n:3">
+        <button data-t="trip" class="on"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Trip</button>
+        <button data-t="alerts"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>Alerts<span class="n" id="c-tn" hidden></span></button>
+        <button data-t="report"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>Report</button>
+      </nav>
+      <div class="toasts" id="toasts"></div>
+    </div>
+  </div>
+  <aside class="stage-note">
+    <h3>The citizen's SAARTHI app</h3>
+    <p>Live from Google Maps: search a place, and the route and time come from today's real traffic. Drive with your phone's GPS, or press <b>Demo drive</b> to move along the real route at the live traffic speed.</p>
+    <ol>
+      <li>When the control room closes a road on your route, you are told as the ride starts, with a way round in live traffic. Take it, or keep your route.</li><li>Slow traffic or a jam ahead (Google's live traffic): how far to ease off.</li>
+      <li>The control room sees that you got it, opened it and what you chose.</li>
+      <li>Report a problem from where you are: it lands in the controller's <i>Needs attention</i> list, and you are told when an officer is sent.</li>
+    </ol>
+    <p class="muted2">Allow notifications when asked to also get them when this tab is in the background.</p>
+  </aside>
+</div>
+<script src="js/shell.js"></script>
+<script src="js/gmaps.js"></script>
+<script src="js/live-citizen.js"></script>
+<script src="js/assistant.js"></script>
+</body>
+</html>
